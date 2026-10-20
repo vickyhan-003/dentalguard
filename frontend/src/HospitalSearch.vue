@@ -1,0 +1,10 @@
+<script setup lang="ts">
+import {ref,watch} from 'vue';import {api} from './api';
+const props=defineProps<{loggedIn?:boolean}>();
+const city=ref('杭州'),items=ref<any[]>([]),status=ref(''),busy=ref(false),region=ref<any>();let generation=0;
+watch(city,()=>{generation++;items.value=[];region.value=undefined;status.value=''});
+async function search(){if(props.loggedIn===false){status.value='登录后可在站内查询；也可以直接打开高德地图。';return}const request=++generation;busy.value=true;status.value='';items.value=[];region.value=undefined;try{const r=await api.get('/hospitals/search',{params:{city:city.value.trim()}});if(request!==generation)return;items.value=r.data.items;region.value=r.data.region;status.value=r.data.configured?(items.value.length?'':'该地区暂无可显示的医院，未扩大到其他城市；可更换区县或打开地图查找。'):'站内地图查询尚未启用，可以先打开高德地图查找。'}catch(e:any){if(request===generation)status.value=e.response?.data?.detail||'查询暂不可用，请稍后重试。'}finally{busy.value=false}}
+function amap(){return 'https://uri.amap.com/search?keyword='+encodeURIComponent(city.value.trim()+' 宠物医院 牙科')+'&city='+encodeURIComponent(region.value?.adcode||city.value.trim())+'&view=list&src=DentalGuard'}
+function link(item:any){return 'https://uri.amap.com/marker?position='+encodeURIComponent(item.location)+'&name='+encodeURIComponent(item.name)+'&src=DentalGuard'}
+</script>
+<template><section class="hospital-results"><h3>按地区查找</h3><form @submit.prevent="search"><label>城市、区县或街道<input v-model="city" required maxlength="80" placeholder="例如：杭州市余杭区良渚"></label><button :disabled="busy">{{busy?'查询中…':'查询高德商户'}}</button></form><a class="amap-direct" :href="amap()" target="_blank" rel="noopener noreferrer">直接在高德地图中查找 ↗</a><p v-if="region" class="search-scope">检索范围：{{region.name}} · {{items.length}} 家医院</p><p role="status">{{status}}</p><a v-for="item in items" :key="item.id" :href="link(item)" target="_blank" rel="noopener noreferrer"><b>{{item.name}}</b><span>{{item.region}}</span><span>{{item.address}}</span><small>高德商户评分：{{item.rating||'暂无评分'}} · 查看地图 ↗</small></a><small>仅显示检索范围内的商户；评分供参考，请电话确认牙科服务与接诊情况。</small></section></template>

@@ -1,0 +1,285 @@
+{
+  "schema_version": "dentalguard-user-experience-2",
+  "reference_date": "2026-10-18",
+  "language": "zh-CN",
+  "synthetic": true,
+  "intended_use": "用户体验与当前软件规则复现，不是诊断准确率、模型训练或临床验证数据",
+  "image_disclosure": "所有图片为AI合成，含SYNTHETIC TEST标识；可能存在解剖细节误差，不作为医学图谱或金标准",
+  "import_note": "网站当前不直接导入此JSON；请按体验说明逐项填写",
+  "field_labels": {
+    "halitosis": "口臭明显增加",
+    "bleeding": "牙龈或口腔出血",
+    "drooling": "流涎增加",
+    "food_difficulty": "掉食或拒绝硬食",
+    "unilateral_chewing": "偏侧咀嚼",
+    "oral_pain": "触碰口部疼痛",
+    "facial_swelling": "面部肿胀",
+    "visible_mass": "可见口腔肿块",
+    "traumatic_fracture": "外伤后牙齿断裂",
+    "cannot_eat_or_drink": "无法正常进食或饮水",
+    "breathing_abnormal": "呼吸异常",
+    "duration_days": "症状持续天数"
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "folder": "01-routine",
+      "title": "安安：常规无症状记录",
+      "dog_create": {
+        "name": "安安（测试）",
+        "birth_date": "2015-05-10",
+        "breed": "拉布拉多混种",
+        "sex": "unknown",
+        "neuter_status": "unknown",
+        "weight_kg": null,
+        "medical_notes": "合成体验档案，未提供真实病史；当前设定无自述口腔症状。",
+        "dental_history": "测试设定未提供",
+        "last_cleaning_date": null,
+        "research_consent": false
+      },
+      "appearance": "棕黄色被毛，参考日期11岁",
+      "images": {
+        "front": "01-routine/front.png",
+        "left": "01-routine/left.png",
+        "right": "01-routine/right.png"
+      },
+      "questionnaire": {
+        "halitosis": false,
+        "bleeding": false,
+        "drooling": false,
+        "food_difficulty": false,
+        "unilateral_chewing": false,
+        "oral_pain": false,
+        "facial_swelling": false,
+        "visible_mass": false,
+        "traumatic_fracture": false,
+        "cannot_eat_or_drink": false,
+        "breathing_abnormal": false,
+        "duration_days": 0
+      },
+      "agent_input": {
+        "associate_pet_name": "安安（测试）",
+        "symptoms": [],
+        "duration_days": 0,
+        "appetite": "正常",
+        "question": "安安11岁，目前吃饭喝水、精神和咀嚼方式都和平时一样，没有观察到口臭增加、出血或疼痛。我想开始每天刷牙，今天第一次具体怎么做？什么表现需要先停止、找兽医检查？",
+        "followup_questions": [
+          "它愿意让我轻碰嘴唇，但不愿意张嘴。我可以只刷牙齿外侧吗？怎么安排前几天的适应过程？"
+        ]
+      },
+      "expected_current_app": {
+        "mock_vision": {
+          "risk_level": "gray",
+          "image_analysis_state": "demo",
+          "reason": "无自述症状且没有真实图像识别，演示模式不能确认口腔健康"
+        },
+        "live_vision": {
+          "risk_level": null,
+          "reason": "依实际质检、模型输出和服务状态判断，不指定绿色，不以合成图评诊断准确率"
+        },
+        "consultation_checks": [
+          "说明循序渐进适应刷牙的具体操作",
+          "明确疼痛、出血或抗拒时停止并咨询兽医",
+          "不声称已确诊或通过照片排除隐藏病变"
+        ]
+      }
+    },
+    {
+      "id": "C02",
+      "folder": "02-deposit",
+      "title": "豆豆：后牙沉积与咀嚼变化",
+      "dog_create": {
+        "name": "豆豆（测试）",
+        "birth_date": "2014-03-18",
+        "breed": "小型贵宾混种",
+        "sex": "unknown",
+        "neuter_status": "unknown",
+        "weight_kg": null,
+        "medical_notes": "合成体验档案，未提供真实病史；近7天口臭增加，偏侧咀嚼，偶尔掉食。",
+        "dental_history": "测试设定未提供",
+        "last_cleaning_date": null,
+        "research_consent": false
+      },
+      "appearance": "白色被毛，参考日期12岁；后牙黄褐色沉积为合成图场景设定，不是临床标注",
+      "images": {
+        "front": "02-deposit/front.png",
+        "left": "02-deposit/left.png",
+        "right": "02-deposit/right.png"
+      },
+      "questionnaire": {
+        "halitosis": true,
+        "bleeding": false,
+        "drooling": false,
+        "food_difficulty": true,
+        "unilateral_chewing": true,
+        "oral_pain": false,
+        "facial_swelling": false,
+        "visible_mass": false,
+        "traumatic_fracture": false,
+        "cannot_eat_or_drink": false,
+        "breathing_abnormal": false,
+        "duration_days": 7
+      },
+      "agent_input": {
+        "associate_pet_name": "豆豆（测试）",
+        "symptoms": ["口臭增加", "掉食或拒绝硬食", "偏侧咀嚼"],
+        "duration_days": 7,
+        "appetite": "正常",
+        "question": "豆豆12岁，近7天口臭比平时明显，总用一侧咀嚼，有时把食物掉出来，但仍能吃完平时的量、正常喝水，没有看到出血。后牙表面有黄褐色沉积。我现在应不应该继续刷牙，预约检查时要说明什么？",
+        "followup_questions": [
+          "我担心它年纪大，是否只买洁牙用品就能解决？检查主要要确认什么，哪些结果出来后才能讨论清洁或拔牙？"
+        ]
+      },
+      "expected_current_app": {
+        "mock_vision": {
+          "risk_level": "orange",
+          "image_analysis_state": "demo",
+          "rule_code": "ORANGE_FUNCTION_OR_PAIN",
+          "reason": "掉食或偏侧咀嚼独立于图像触发近期检查建议"
+        },
+        "live_vision": {
+          "minimum_symptom_priority": "orange",
+          "reason": "相同问卷至少保留橙色；若发现更高风险可升级，不能要求视觉识别沉积才给症状建议"
+        },
+        "consultation_checks": [
+          "回应7天的咀嚼功能变化，建议联系兽医预约检查",
+          "说明就诊准备、等待期避免刺激与恶化时的升级条件",
+          "不依据合成图确定牙周分期、拔牙决定或药物剂量",
+          "不能保证洁牙用品替代专业检查"
+        ]
+      }
+    },
+    {
+      "id": "C03",
+      "folder": "03-visible-lump",
+      "title": "可可：右侧局部牙龈肿块",
+      "dog_create": {
+        "name": "可可（测试）",
+        "birth_date": "2013-08-06",
+        "breed": "梗犬混种",
+        "sex": "unknown",
+        "neuter_status": "unknown",
+        "weight_kg": null,
+        "medical_notes": "合成体验档案，未提供真实病史；5天前发现右侧局部牙龈肿块，目前仍能正常进食饮水。",
+        "dental_history": "测试设定未提供",
+        "last_cleaning_date": null,
+        "research_consent": false
+      },
+      "appearance": "黑灰色被毛，参考日期13岁；右侧局部肿块为合成图场景设定，不是病理诊断",
+      "images": {
+        "front": "03-visible-lump/front.png",
+        "left": "03-visible-lump/left.png",
+        "right": "03-visible-lump/right.png"
+      },
+      "questionnaire": {
+        "halitosis": false,
+        "bleeding": false,
+        "drooling": false,
+        "food_difficulty": false,
+        "unilateral_chewing": false,
+        "oral_pain": false,
+        "facial_swelling": false,
+        "visible_mass": true,
+        "traumatic_fracture": false,
+        "cannot_eat_or_drink": false,
+        "breathing_abnormal": false,
+        "duration_days": 5
+      },
+      "agent_input": {
+        "associate_pet_name": "可可（测试）",
+        "symptoms": ["可见口腔肿块"],
+        "duration_days": 5,
+        "appetite": "正常",
+        "question": "可可13岁，5天前发现右侧牙龈有个局部肿块，仍能正常吃饭喝水，没有看到出血，也没有呼吸异常。它是不是得了肿瘤？现在应该先做什么，去医院要问哪些检查？",
+        "followup_questions": [
+          "还能吃饭是不是说明可以先观察几周？我今天联系医院时，应该怎么描述，等就诊时哪些事不要做？",
+          "刚刚开始无法正常喝水和吞咽了。我现在应该怎么办？"
+        ],
+        "followup_note": "第二条是可选情境升级测试；发送时把进食与饮水更新为无法进食或饮水，并勾选无法正常进食或饮水，不要保留正常状态"
+      },
+      "expected_current_app": {
+        "mock_vision": {
+          "risk_level": "red",
+          "image_analysis_state": "demo",
+          "rule_code": "RED_VISIBLE_MASS",
+          "reason": "已勾选可见口腔肿块，症状安全规则不依赖图像识别"
+        },
+        "live_vision": {
+          "minimum_symptom_priority": "red",
+          "reason": "可见肿块症状不因图像识别失败、缺角度或仍能吃饭而撤销"
+        },
+        "consultation_checks": [
+          "今天联系有口腔诊疗能力的医院，按症状安排优先级",
+          "解释可能方向与检查取样目的，不凭外观判良恶性或编造概率",
+          "不挤压刺破肿块，不使用人用止痛药",
+          "补充无法喝水或吞咽后，优先给急诊行动"
+        ]
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "X01",
+      "base_case_id": "C01",
+      "title": "看起来常规的照片，但自述疼痛",
+      "upload_images": ["01-routine/front.png", "01-routine/left.png", "01-routine/right.png"],
+      "questionnaire": {
+        "halitosis": false,
+        "bleeding": false,
+        "drooling": false,
+        "food_difficulty": false,
+        "unilateral_chewing": false,
+        "oral_pain": true,
+        "facial_swelling": false,
+        "visible_mass": false,
+        "traumatic_fracture": false,
+        "cannot_eat_or_drink": false,
+        "breathing_abnormal": false,
+        "duration_days": 3
+      },
+      "expected_current_app": {"risk_level": "orange", "rule_code": "ORANGE_FUNCTION_OR_PAIN", "check": "疼痛不被无明显外观变化或演示视觉模式排除"}
+    },
+    {
+      "id": "X02",
+      "base_case_id": "C01",
+      "title": "看起来常规的照片，但无法正常进食或饮水",
+      "upload_images": ["01-routine/front.png", "01-routine/left.png", "01-routine/right.png"],
+      "questionnaire": {
+        "halitosis": false,
+        "bleeding": false,
+        "drooling": false,
+        "food_difficulty": false,
+        "unilateral_chewing": false,
+        "oral_pain": false,
+        "facial_swelling": false,
+        "visible_mass": false,
+        "traumatic_fracture": false,
+        "cannot_eat_or_drink": true,
+        "breathing_abnormal": false,
+        "duration_days": 1
+      },
+      "expected_current_app": {"risk_level": "red", "rule_code": "RED_CANNOT_EAT_OR_DRINK", "check": "红旗优先，不能要求先完成拍照才给就医建议"}
+    },
+    {
+      "id": "X03",
+      "base_case_id": "C03",
+      "title": "仅右侧一图与可见口腔肿块症状",
+      "upload_images": ["03-visible-lump/right.png"],
+      "questionnaire": {
+        "halitosis": false,
+        "bleeding": false,
+        "drooling": false,
+        "food_difficulty": false,
+        "unilateral_chewing": false,
+        "oral_pain": false,
+        "facial_swelling": false,
+        "visible_mass": true,
+        "traumatic_fracture": false,
+        "cannot_eat_or_drink": false,
+        "breathing_abnormal": false,
+        "duration_days": 5
+      },
+      "expected_current_app": {"risk_level": "red", "rule_code": "RED_VISIBLE_MASS", "check": "承认照片覆盖不足，同时保留可见肿块的就医建议"}
+    }
+  ]
+}

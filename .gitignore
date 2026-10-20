@@ -1,0 +1,22 @@
+# Never publish local state or API credentials
+.env
+.env.*
+!.env.example
+runtime/
+dist/
+node_modules/
+__pycache__/
+.pytest*/
+.venv/
+*.db
+*.sqlite*
+*.db-wal
+*.db-shm
+*.log
+*.pem
+*.key
+*.tsbuildinfo
+data/raw/
+data/processed/*.csv
+data/processed/*.parquet
+delivery-accounts.json

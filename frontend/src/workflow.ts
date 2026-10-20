@@ -1,0 +1,6 @@
+import {api} from './api';
+export const signalLabels:Record<string,string>={halitosis:'口臭明显增加',rotten_breath:'口臭变为腐烂样',oral_pain:'抗拒摸头或碰嘴',unilateral_chewing:'单侧咀嚼',food_shifting:'食物从一侧移到另一侧',bleeding:'唾液、水碗或食盆带血',drooling:'流涎增多',food_difficulty:'掉食或放弃硬质零食',appetite_decrease:'进食下降',weight_loss:'体重下降',visible_deposits:'可见黄褐色牙垢',loose_teeth:'牙齿明显松动',facial_swelling:'颌面部肿胀',visible_mass:'可见口腔肿块',traumatic_fracture:'外伤后牙齿断裂',cannot_eat_or_drink:'无法正常进食或饮水',breathing_abnormal:'呼吸异常'};
+export const trendLabels:Record<string,string>={unknown:'未观察或不确定',not_noticed:'未注意到明显变化',local:'局部边缘发红',expanded:'相比以往范围扩大',mild:'轻微可见沉积',obvious:'明显可见沉积'};
+export function localDate(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+export function displayDate(value:string){if(!value)return '日期未记录';const normalized=value.replace(' ','T');return new Date(/(?:Z|[+-]\d{2}:?\d{2})$/.test(normalized)?normalized:normalized+'Z').toLocaleString('zh-CN')}
+export async function downloadFile(url:string,name:string){const {data}=await api.get(url,{responseType:'blob'});const link=document.createElement('a'),objectUrl=URL.createObjectURL(data);link.href=objectUrl;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(objectUrl),10000)}
