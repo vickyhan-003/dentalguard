@@ -52,4 +52,7 @@ def export(test, output):
 for e in (epochs[0], best, epochs[-1]):
     print(e["epoch"], e["optimization_loss"], e["train"]["loss"], e["validation"]["loss"])
 export(json.loads((ROOT / "test.json").read_text()), "test_metrics.csv")
-export(json.loads((ROOT / "best_val.test.json").read_text()), "best_val.test_metrics.csv")
+best_test = ROOT / "best_val.test.json"
+if not best_test.exists():
+    best_test = ROOT.parent / "demo_app" / "evaluation.json"
+export(json.loads(best_test.read_text()), "best_val.test_metrics.csv")
