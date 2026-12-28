@@ -1,0 +1,7 @@
+﻿label,TP,FP,TN,FN,sensitivity (95% Wilson CI),specificity (95% Wilson CI),gated TP,gated FP
+usable,5,1,0,0,5/5 (56.6%–100.0%),0/1 (0.0%–79.3%),,
+visible_deposit,2,2,0,0,2/2 (34.2%–100.0%),0/2 (0.0%–65.8%),2,2
+gingival_redness,0,0,1,1,0/1 (0.0%–79.3%),1/1 (20.7%–100.0%),0,0
+visible_mass,0,1,3,1,0/1 (0.0%–79.3%),3/4 (30.1%–95.4%),0,1
+visible_bleeding,0,1,3,1,0/1 (0.0%–79.3%),3/4 (30.1%–95.4%),0,1
+crown_defect,0,1,3,1,0/1 (0.0%–79.3%),3/4 (30.1%–95.4%),0,1

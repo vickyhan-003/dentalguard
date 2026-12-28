@@ -1,0 +1,15 @@
+**
+!Dockerfile
+!oral_screen.py
+!demo_app/
+!demo_app/index.html
+!demo_app/hardware.html
+!demo_app/serve.py
+!demo_app/model.pt
+!demo_app/model.metrics.json
+!demo_app/evaluation.json
+!demo_app/board/
+!demo_app/board/**
+!study_v7/
+!study_v7/development.zip
+!study_v7/holdout.zip

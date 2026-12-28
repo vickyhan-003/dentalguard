@@ -1,0 +1,282 @@
+{
+  "loss": 0.5734609365463257,
+  "thresholds": {
+    "usable": 0.5,
+    "visible_deposit": 0.5,
+    "gingival_redness": 0.5,
+    "visible_mass": 0.5,
+    "visible_bleeding": 0.5,
+    "crown_defect": 0.5
+  },
+  "metrics": {
+    "usable": {
+      "tp": 5,
+      "tn": 0,
+      "fp": 1,
+      "fn": 0,
+      "sensitivity": 1.0,
+      "specificity": 0.0,
+      "precision": 0.8333333333333334,
+      "average_precision": 0.966666579246521
+    },
+    "visible_deposit": {
+      "tp": 2,
+      "tn": 0,
+      "fp": 2,
+      "fn": 0,
+      "sensitivity": 1.0,
+      "specificity": 0.0,
+      "precision": 0.5,
+      "average_precision": 1.0
+    },
+    "gingival_redness": {
+      "tp": 0,
+      "tn": 1,
+      "fp": 0,
+      "fn": 1,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "precision": null,
+      "average_precision": 1.0
+    },
+    "visible_mass": {
+      "tp": 0,
+      "tn": 3,
+      "fp": 1,
+      "fn": 1,
+      "sensitivity": 0.0,
+      "specificity": 0.75,
+      "precision": 0.0,
+      "average_precision": 0.3333333432674408
+    },
+    "visible_bleeding": {
+      "tp": 0,
+      "tn": 3,
+      "fp": 1,
+      "fn": 1,
+      "sensitivity": 0.0,
+      "specificity": 0.75,
+      "precision": 0.0,
+      "average_precision": 0.3333333432674408
+    },
+    "crown_defect": {
+      "tp": 0,
+      "tn": 3,
+      "fp": 1,
+      "fn": 1,
+      "sensitivity": 0.0,
+      "specificity": 0.75,
+      "precision": 0.0,
+      "average_precision": 0.5
+    }
+  },
+  "gated_signs": {
+    "visible_deposit": {
+      "positives": 2,
+      "reported_positives": 2,
+      "reported_false_positives": 2,
+      "positives_blocked_by_quality": 0
+    },
+    "gingival_redness": {
+      "positives": 1,
+      "reported_positives": 0,
+      "reported_false_positives": 0,
+      "positives_blocked_by_quality": 0
+    },
+    "visible_mass": {
+      "positives": 1,
+      "reported_positives": 0,
+      "reported_false_positives": 1,
+      "positives_blocked_by_quality": 0
+    },
+    "visible_bleeding": {
+      "positives": 1,
+      "reported_positives": 0,
+      "reported_false_positives": 1,
+      "positives_blocked_by_quality": 0
+    },
+    "crown_defect": {
+      "positives": 1,
+      "reported_positives": 0,
+      "reported_false_positives": 1,
+      "positives_blocked_by_quality": 0
+    }
+  },
+  "dog_coverage": {
+    "usable": {
+      "positive_dogs": 5,
+      "known_dogs": 6
+    },
+    "visible_deposit": {
+      "positive_dogs": 2,
+      "known_dogs": 4
+    },
+    "gingival_redness": {
+      "positive_dogs": 1,
+      "known_dogs": 2
+    },
+    "visible_mass": {
+      "positive_dogs": 1,
+      "known_dogs": 5
+    },
+    "visible_bleeding": {
+      "positive_dogs": 1,
+      "known_dogs": 5
+    },
+    "crown_defect": {
+      "positive_dogs": 1,
+      "known_dogs": 5
+    }
+  },
+  "predictions": [
+    {
+      "image": "photos/V7-03/V7-03-left.png",
+      "labels": {
+        "usable": 1,
+        "visible_deposit": 0,
+        "gingival_redness": null,
+        "visible_mass": 0,
+        "visible_bleeding": 1,
+        "crown_defect": 0
+      },
+      "scores": {
+        "usable": 0.8436369895935059,
+        "visible_deposit": 0.5874351263046265,
+        "gingival_redness": 0.45499300956726074,
+        "visible_mass": 0.3270777463912964,
+        "visible_bleeding": 0.38347041606903076,
+        "crown_defect": 0.5091029405593872
+      }
+    },
+    {
+      "image": "photos/V7-04/V7-04-left.png",
+      "labels": {
+        "usable": 1,
+        "visible_deposit": 0,
+        "gingival_redness": 0,
+        "visible_mass": 0,
+        "visible_bleeding": 0,
+        "crown_defect": 0
+      },
+      "scores": {
+        "usable": 0.6139187812805176,
+        "visible_deposit": 0.5442886352539062,
+        "gingival_redness": 0.38269320130348206,
+        "visible_mass": 0.6039046049118042,
+        "visible_bleeding": 0.33769845962524414,
+        "crown_defect": 0.34159359335899353
+      }
+    },
+    {
+      "image": "photos/V7-06/V7-06-left.png",
+      "labels": {
+        "usable": 0,
+        "visible_deposit": null,
+        "gingival_redness": null,
+        "visible_mass": null,
+        "visible_bleeding": null,
+        "crown_defect": null
+      },
+      "scores": {
+        "usable": 0.6234799027442932,
+        "visible_deposit": 0.6133909821510315,
+        "gingival_redness": 0.45209670066833496,
+        "visible_mass": 0.43273526430130005,
+        "visible_bleeding": 0.5272956490516663,
+        "crown_defect": 0.4370853304862976
+      }
+    },
+    {
+      "image": "photos/V7-07/V7-07-right.png",
+      "labels": {
+        "usable": 1,
+        "visible_deposit": 1,
+        "gingival_redness": 1,
+        "visible_mass": 0,
+        "visible_bleeding": 0,
+        "crown_defect": 0
+      },
+      "scores": {
+        "usable": 0.835109293460846,
+        "visible_deposit": 0.6195933222770691,
+        "gingival_redness": 0.4318045675754547,
+        "visible_mass": 0.30773887038230896,
+        "visible_bleeding": 0.33876562118530273,
+        "crown_defect": 0.4419303238391876
+      }
+    },
+    {
+      "image": "photos/V7-08/V7-08-right.png",
+      "labels": {
+        "usable": 1,
+        "visible_deposit": null,
+        "gingival_redness": null,
+        "visible_mass": 1,
+        "visible_bleeding": 0,
+        "crown_defect": 0
+      },
+      "scores": {
+        "usable": 0.7081058025360107,
+        "visible_deposit": 0.5933104157447815,
+        "gingival_redness": 0.42841818928718567,
+        "visible_mass": 0.46409448981285095,
+        "visible_bleeding": 0.40278273820877075,
+        "crown_defect": 0.39483365416526794
+      }
+    },
+    {
+      "image": "photos/V7-09/V7-09-right.png",
+      "labels": {
+        "usable": 1,
+        "visible_deposit": 1,
+        "gingival_redness": null,
+        "visible_mass": 0,
+        "visible_bleeding": 0,
+        "crown_defect": 1
+      },
+      "scores": {
+        "usable": 0.7982808947563171,
+        "visible_deposit": 0.6110169887542725,
+        "gingival_redness": 0.4576680064201355,
+        "visible_mass": 0.48065653443336487,
+        "visible_bleeding": 0.5471580624580383,
+        "crown_defect": 0.4898657500743866
+      }
+    }
+  ],
+  "identical_image_check": true,
+  "test_cases": [
+    "V7-03",
+    "V7-04",
+    "V7-06",
+    "V7-07",
+    "V7-08",
+    "V7-09"
+  ],
+  "coverage": {
+    "usable": {
+      "positive": 5,
+      "negative": 1
+    },
+    "visible_deposit": {
+      "positive": 2,
+      "negative": 2
+    },
+    "gingival_redness": {
+      "positive": 1,
+      "negative": 1
+    },
+    "visible_mass": {
+      "positive": 1,
+      "negative": 4
+    },
+    "visible_bleeding": {
+      "positive": 1,
+      "negative": 4
+    },
+    "crown_defect": {
+      "positive": 1,
+      "negative": 4
+    }
+  }
+}
