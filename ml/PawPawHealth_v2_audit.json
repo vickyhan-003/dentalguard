@@ -1,0 +1,102 @@
+{
+  "archive": "PawPawHealth_v2_coco_segmentation.zip",
+  "bytes": 345895189,
+  "splits": {
+    "train/_annotations.coco.json": {
+      "images": 2163,
+      "categories": {
+        "0": "dentaduras-de-perros",
+        "1": "gingi",
+        "2": "sarro"
+      },
+      "annotations": {
+        "sarro": 3130,
+        "gingi": 1680
+      },
+      "image_fields": [
+        "date_captured",
+        "extra",
+        "file_name",
+        "height",
+        "id",
+        "license",
+        "width"
+      ],
+      "sample_names": [
+        "102_jpg.rf.9da98479ab794e326cecb9f8b3dd4610.jpg",
+        "7A_jpg.rf.745e8b191c5aba92430b9aed8135c183.jpg",
+        "SE-294134f3-2fb4-40dc-94ac-d3881819ee5f_jpg.rf.f08e8f6c95428c3ddb3e98e3ecc0feed.jpg"
+      ],
+      "filename_groups": 351,
+      "extra_fields": {
+        "name": 2163
+      }
+    },
+    "test/_annotations.coco.json": {
+      "images": 3,
+      "categories": {
+        "0": "dentaduras-de-perros",
+        "1": "gingi",
+        "2": "sarro"
+      },
+      "annotations": {},
+      "image_fields": [
+        "date_captured",
+        "extra",
+        "file_name",
+        "height",
+        "id",
+        "license",
+        "width"
+      ],
+      "sample_names": [
+        "-2024-04-29-153848_png.rf.505f50a519263b23379c49cfdb29c3cd.jpg",
+        "-2024-04-29-154550_png.rf.bd8a8c6bc24593904c0f1fc6174b55ee.jpg",
+        "-2024-04-29-154336_png.rf.59dd94419f6ae23d8928954fc34b8669.jpg"
+      ],
+      "filename_groups": 3,
+      "extra_fields": {
+        "name": 3
+      }
+    },
+    "valid/_annotations.coco.json": {
+      "images": 80,
+      "categories": {
+        "0": "dentaduras-de-perros",
+        "1": "gingi",
+        "2": "sarro"
+      },
+      "annotations": {
+        "sarro": 100,
+        "gingi": 58
+      },
+      "image_fields": [
+        "date_captured",
+        "extra",
+        "file_name",
+        "height",
+        "id",
+        "license",
+        "width"
+      ],
+      "sample_names": [
+        "23D_jpg.rf.3228b23da87657397f6a09f226d1218f.jpg",
+        "unnamed_jpg.rf.0ddb385a11ccc3e20878ac978ba27553.jpg",
+        "IPS_2025-06-19_13_12_54_8320-1-_Wondershare_jpg.rf.700e252881cd983235802c630fdf3d79.jpg"
+      ],
+      "filename_groups": 74,
+      "extra_fields": {
+        "name": 80
+      }
+    }
+  },
+  "readme_files": [
+    "README.roboflow.txt",
+    "README.dataset.txt"
+  ],
+  "cross_split_filename_groups": {
+    "train/_annotations.coco.json vs test/_annotations.coco.json": 3,
+    "train/_annotations.coco.json vs valid/_annotations.coco.json": 58,
+    "test/_annotations.coco.json vs valid/_annotations.coco.json": 1
+  }
+}

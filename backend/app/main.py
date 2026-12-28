@@ -1,4 +1,8 @@
+import base64
 import json, uuid
+import os
+
+import httpx
 from pathlib import Path
 from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -208,6 +212,34 @@ def questionnaire(screening_id:int,data:QuestionnaireIn,user:User=Depends(curren
         for k,v in data.model_dump().items(): setattr(q,k,v)
     else: q=Questionnaire(screening_id=screening_id,**data.model_dump());db.add(q)
     db.commit();return {"saved":True}
+
+@app.post("/api/v1/screenings/{screening_id}/model-preview")
+async def screening_model_preview(screening_id: int, user: User = Depends(current_user),
+                                  db: Session = Depends(get_db)):
+    screening = owned_screening(screening_id, user, db)
+    url = os.environ.get("DENTALGUARD_SCREENING_MODEL_URL")
+    if not url:
+        return {"state": "unavailable"}
+    images = {}
+    for image in sorted(screening.images, key=lambda item: item.id, reverse=True):
+        if image.view in images or image.view not in {"front", "left", "right"}:
+            continue
+        path = safe_image_path(image, UPLOAD_DIR)
+        try:
+            if path and path.stat().st_size <= 8 * 1024 * 1024:
+                images[image.view] = base64.b64encode(path.read_bytes()).decode("ascii")
+        except OSError:
+            continue
+    if not images:
+        return {"state": "no_images"}
+    try:
+        async with httpx.AsyncClient(timeout=15, trust_env=False) as client:
+            response = await client.post(url, json={"images": images})
+            response.raise_for_status()
+            return {"state": "ready", **response.json()}
+    except (httpx.HTTPError, ValueError):
+        return {"state": "unavailable"}
+
 
 @app.post("/api/v1/screenings/{screening_id}/analyze")
 async def analyze(screening_id:int,user:User=Depends(current_user),db:Session=Depends(get_db)):

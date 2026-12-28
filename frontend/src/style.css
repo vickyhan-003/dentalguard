@@ -115,3 +115,7 @@ main h1,main h2,main h3{max-inline-size:none;max-width:none;text-wrap:balance;wo
 @media(max-width:560px){.hero-title h1{font-size:clamp(24px,7vw,30px)}.service-ledger h2,.slider-copy h2,.demo-intro h2,.home-use h2,.manual-rhythm h2{font-size:24px!important}.service-ledger>div:first-child,.demo-intro,.home-use,.manual-rhythm,.slider-copy{padding:24px}.manual-hero h1{font-size:24px}.source-library>header h2{font-size:24px}}
 @media print{.ai-float{display:none!important}}
 
+
+.site-header{position:sticky;top:0;z-index:20}
+.project-panel{width:100%;margin:0;padding:0}
+.project-panel iframe{display:block;width:100%;height:max(360px,calc(100dvh - var(--project-header-height)));border:0}

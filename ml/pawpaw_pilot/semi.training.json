@@ -1,0 +1,35 @@
+[
+  {
+    "epoch": 1,
+    "weak_labels": 391,
+    "pseudo_labels": 59,
+    "pseudo_positive": 59,
+    "loss_components": [
+      0.4285214841365814,
+      0.3888849914073944,
+      0.3687778115272522
+    ]
+  },
+  {
+    "epoch": 2,
+    "weak_labels": 391,
+    "pseudo_labels": 193,
+    "pseudo_positive": 193,
+    "loss_components": [
+      0.401902437210083,
+      0.2741021513938904,
+      0.4023491442203522
+    ]
+  },
+  {
+    "epoch": 3,
+    "weak_labels": 391,
+    "pseudo_labels": 233,
+    "pseudo_positive": 233,
+    "loss_components": [
+      0.36224544048309326,
+      0.24575859308242798,
+      0.3648606538772583
+    ]
+  }
+]
